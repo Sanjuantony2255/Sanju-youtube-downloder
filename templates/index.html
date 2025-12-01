@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanju's YT Downloader</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Sanju's YT <span class="highlight">Downloader</span></h1>
+            <p>Download your favorite videos in high quality.</p>
+        </header>
+
+        <div class="search-box">
+            <div class="input-group">
+                <i class="fa-brands fa-youtube input-icon"></i>
+                <input type="text" id="videoUrl" placeholder="Paste YouTube Link Here...">
+                <button id="fetchBtn" onclick="fetchVideoInfo()">
+                    <i class="fa-solid fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Fetching video details...</p>
+        </div>
+
+        <div id="resultArea" class="hidden">
+            <div class="video-card">
+                <div class="thumbnail-container">
+                    <img id="thumbnail" src="" alt="Video Thumbnail">
+                    <span id="duration" class="duration-badge"></span>
+                </div>
+                <div class="video-info">
+                    <h2 id="videoTitle">Video Title</h2>
+
+                    <div class="options">
+                        <label for="qualitySelect">Select Quality:</label>
+                        <select id="qualitySelect">
+                            <!-- Options will be populated here -->
+                        </select>
+                    </div>
+
+                    <button id="downloadBtn" class="download-btn" onclick="startDownload()">
+                        <i class="fa-solid fa-download"></i> Download Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="progressArea" class="hidden">
+            <div class="progress-label">
+                <span>Downloading...</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div id="progressBar" class="progress-bar-fill"></div>
+            </div>
+            <p class="status-text">Please wait while we prepare your download.</p>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
